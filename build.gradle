@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'fabric-loom' version '1.4-SNAPSHOT'
+}
+
+version = '1.0.0'
+group = 'net.autotrost'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Minecraft и Fabric
+    minecraft "com.mojang:minecraft:1.20.4"
+    mappings "net.fabricmc:yarn:1.20.4+build.3:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.15.3"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.92.0+1.20.4"
+
+    // Gson для JSON конфигурации
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 17
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archivesBaseName}"}
+    }
+}

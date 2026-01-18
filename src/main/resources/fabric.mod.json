@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "autotrost",
+  "version": "${version}",
+  "name": "AutoNetherWart",
+  "description": "Автоматический фарм Nether Wart с продвинутым GUI",
+  "authors": [
+    "AutoTrost Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/autotrost/AutoNetherWart",
+    "sources": "https://github.com/autotrost/AutoNetherWart"
+  },
+  "license": "MIT",
+  "icon": "assets/autotrost/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.autotrost.AutoTrostMod"
+    ],
+    "client": [
+      "net.autotrost.AutoTrostClient"
+    ]
+  },
+  "mixins": [
+    "autotrost.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.4",
+    "java": ">=17",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}
